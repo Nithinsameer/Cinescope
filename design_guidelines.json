@@ -1,0 +1,155 @@
+{
+  "brand_identity": {
+    "name": "Cinescope",
+    "description": "A premium platform for amateur filmmakers to connect, learn, and analyze trends.",
+    "tone": "Cinematic, Professional, Shadowy, Aspiring",
+    "archetype": "The Auteur (Creative, Visionary, perfectionist)",
+    "theme_strategy": "Dark Cinematic Primary with Light Mode Toggle. High contrast, negative space, dramatic lighting."
+  },
+  "typography": {
+    "font_family": {
+      "heading": "\"DM Serif Display\", serif",
+      "body": "\"Manrope\", sans-serif",
+      "mono": "\"JetBrains Mono\", monospace"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@200..800&family=JetBrains+Mono:wght@400;700&display=swap');"
+    ],
+    "scale": {
+      "h1": "text-6xl md:text-8xl font-normal tracking-tight leading-none",
+      "h2": "text-4xl md:text-5xl font-normal tracking-tight",
+      "h3": "text-2xl md:text-3xl font-normal",
+      "body": "text-base md:text-lg leading-relaxed text-muted-foreground",
+      "caption": "text-xs font-mono uppercase tracking-widest text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette": {
+      "dark": {
+        "background": "#0a0a0a",
+        "foreground": "#ffffff",
+        "card": "#121212",
+        "card_foreground": "#ffffff",
+        "primary": "#F59E0B",
+        "primary_foreground": "#000000",
+        "secondary": "#27272A",
+        "secondary_foreground": "#ffffff",
+        "muted": "#18181B",
+        "muted_foreground": "#A1A1AA",
+        "accent": "#F59E0B",
+        "accent_foreground": "#000000",
+        "border": "#27272A",
+        "input": "#27272A",
+        "ring": "#F59E0B"
+      },
+      "light": {
+        "background": "#F5F5F7",
+        "foreground": "#0a0a0a",
+        "card": "#ffffff",
+        "card_foreground": "#0a0a0a",
+        "primary": "#F59E0B",
+        "primary_foreground": "#000000",
+        "secondary": "#E4E4E7",
+        "secondary_foreground": "#18181B",
+        "muted": "#F4F4F5",
+        "muted_foreground": "#71717A",
+        "accent": "#F59E0B",
+        "accent_foreground": "#000000",
+        "border": "#E4E4E7",
+        "input": "#E4E4E7",
+        "ring": "#F59E0B"
+      }
+    },
+    "usage_rules": [
+      "CRITICAL: Background must be Rich Black (#0a0a0a), not grey.",
+      "CRITICAL: Primary color (Amber) used SPARINGLY for high-priority actions only.",
+      "CRITICAL: Borders should be subtle (opacity 10-20%) or removed entirely in favor of spacing."
+    ]
+  },
+  "layout": {
+    "spacing_system": {
+      "container_padding": "p-6 md:p-12 lg:p-24",
+      "section_gap": "gap-12 md:gap-24",
+      "element_gap": "gap-4 md:gap-8"
+    },
+    "grid_system": {
+      "bento_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[minmax(180px,auto)]",
+      "marketplace_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+      "dashboard_grid": "grid grid-cols-1 lg:grid-cols-12 gap-6"
+    },
+    "containers": {
+      "max_width": "max-w-7xl mx-auto",
+      "glass_header": "sticky top-0 z-50 w-full backdrop-blur-xl bg-background/70 border-b border-border/40 supports-[backdrop-filter]:bg-background/60"
+    }
+  },
+  "components": {
+    "buttons": {
+      "default": "rounded-none text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+      "variants": {
+        "primary": "bg-primary text-primary-foreground shadow hover:bg-primary/90 rounded-sm",
+        "outline": "border border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground rounded-sm",
+        "ghost": "hover:bg-accent hover:text-accent-foreground rounded-sm",
+        "link": "text-primary underline-offset-4 hover:underline"
+      }
+    },
+    "cards": {
+      "default": "rounded-sm border border-border/40 bg-card text-card-foreground shadow-sm hover:border-primary/50 transition-colors duration-300",
+      "hover_effect": "group relative overflow-hidden"
+    },
+    "inputs": {
+      "style": "flex h-9 w-full rounded-sm border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+    }
+  },
+  "motion": {
+    "libraries": [
+      "framer-motion"
+    ],
+    "default_transitions": {
+      "hover": "transition-all duration-300 ease-out",
+      "page_load": "animate-in fade-in zoom-in-95 duration-500",
+      "stagger": "stagger-children"
+    },
+    "scroll_animations": "Use framer-motion 'whileInView' for fade-up effects on sections."
+  },
+  "assets": {
+    "images": {
+      "hero_background": "https://images.unsplash.com/photo-1684303041679-5897b02fbf18?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwyfHxjaW5lbWF0aWMlMjBmaWxtJTIwc2V0JTIwZHJhbWF0aWMlMjBsaWdodGluZ3xlbnwwfHx8fDE3NzM2ODA4MTh8MA&ixlib=rb-4.1.0&q=85",
+      "camera_operator": "https://images.unsplash.com/photo-1765120220066-b8170030012d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxmaWxtJTIwY2FtZXJhJTIwb3BlcmF0b3IlMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzczNjgwODE5fDA&ixlib=rb-4.1.0&q=85",
+      "editing_suite": "https://images.unsplash.com/photo-1492619193369-af2352531443?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxmaWxtJTIwZWRpdGluZyUyMHRpbWVsaW5lJTIwY29tcHV0ZXIlMjBzY3JlZW58ZW58MHx8fHwxNzczNjgwODIwfDA&ixlib=rb-4.1.0&q=85",
+      "script_writing": "https://images.unsplash.com/photo-1559590824-05919322debd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHw0fHxmaWxtJTIwc2NyaXB0JTIwd3JpdGVyJTIwdHlwZXdyaXRlcnxlbnwwfHx8fDE3NzM2ODA4MjB8MA&ixlib=rb-4.1.0&q=85",
+      "lighting_gear": "https://images.unsplash.com/photo-1762028895256-1256ffcbaf16?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxmaWxtJTIwc3R1ZGlvJTIwbGlnaHRpbmclMjBlcXVpcG1lbnR8ZW58MHx8fHwxNzczNjgwODIyfDA&ixlib=rb-4.1.0&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-[1.5px]"
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure text-primary on background meets WCAG AA (4.5:1).",
+    "focus_states": "Visible focus rings on all interactive elements.",
+    "aria": "Use aria-labels for icon-only buttons."
+  },
+  "specific_page_instructions": {
+    "landing": "Full-screen hero with parallax background. Minimal text. 'Enter the Studio' CTA.",
+    "marketplace": "Grid layout. Each card should look like a movie poster or production slate. Subtle hover glow.",
+    "dashboard": "High density but clean. Use 'recharts' with custom colors matching the theme (Amber/Teal/Grey). NO default bright colors.",
+    "equipment_hub": "Editorial layout. Large typography. Use 'bento' grid for articles.",
+    "trend_analysis": "Dark mode analytics. Use line charts and bar charts. Data points should glow."
+  },
+  "universal_guidelines": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN",
+    "Use 'sonner' for toasts. Sonner component are located in /app/frontend/src/components/ui/sonner.tsx"
+  ]
+}
