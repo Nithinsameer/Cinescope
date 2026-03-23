@@ -1,49 +1,45 @@
-type ConvexRef = any;
-
-const q = (name: string): ConvexRef => ({ _functionName: name, _type: "query", _visibility: "public" });
-const m = (name: string): ConvexRef => ({ _functionName: name, _type: "mutation", _visibility: "public" });
-const a = (name: string): ConvexRef => ({ _functionName: name, _type: "action", _visibility: "public" });
+import { anyApi } from "convex/server";
 
 export const convexRefs = {
   users: {
-    getCurrentUser: q("users:getCurrentUser"),
-    completeOnboarding: m("users:completeOnboarding"),
+    getCurrentUser: anyApi.users.getCurrentUser,
+    completeOnboarding: anyApi.users.completeOnboarding,
   },
   profiles: {
-    getMyProfile: q("profiles:getMyProfile"),
-    getProfileById: q("profiles:getProfileById"),
-    updateMyProfile: m("profiles:updateMyProfile"),
-    listProfiles: q("profiles:listProfiles"),
-    listFeaturedProfiles: q("profiles:listFeaturedProfiles"),
-    verifyProfile: m("profiles:verifyProfile"),
+    getMyProfile: anyApi.profiles.getMyProfile,
+    getProfileById: anyApi.profiles.getProfileById,
+    updateMyProfile: anyApi.profiles.updateMyProfile,
+    listProfiles: anyApi.profiles.listProfiles,
+    listFeaturedProfiles: anyApi.profiles.listFeaturedProfiles,
+    verifyProfile: anyApi.profiles.verifyProfile,
   },
   projects: {
-    createProject: m("projects:createProject"),
-    updateProject: m("projects:updateProject"),
-    getProjectById: q("projects:getProjectById"),
-    listProjects: q("projects:listProjects"),
-    listMyProjects: q("projects:listMyProjects"),
-    applyToProject: m("projects:applyToProject"),
-    listProjectApplicants: q("projects:listProjectApplicants"),
-    updateApplicationStatus: m("projects:updateApplicationStatus"),
+    createProject: anyApi.projects.createProject,
+    updateProject: anyApi.projects.updateProject,
+    getProjectById: anyApi.projects.getProjectById,
+    listProjects: anyApi.projects.listProjects,
+    listMyProjects: anyApi.projects.listMyProjects,
+    applyToProject: anyApi.projects.applyToProject,
+    listProjectApplicants: anyApi.projects.listProjectApplicants,
+    updateApplicationStatus: anyApi.projects.updateApplicationStatus,
   },
   bookmarks: {
-    toggleBookmark: m("bookmarks:toggleBookmark"),
-    listMyBookmarkedProfiles: q("bookmarks:listMyBookmarkedProfiles"),
-    listMyBookmarkedProjects: q("bookmarks:listMyBookmarkedProjects"),
+    toggleBookmark: anyApi.bookmarks.toggleBookmark,
+    listMyBookmarkedProfiles: anyApi.bookmarks.listMyBookmarkedProfiles,
+    listMyBookmarkedProjects: anyApi.bookmarks.listMyBookmarkedProjects,
   },
   learn: {
-    listDepartments: q("learn:listDepartments"),
-    getDepartmentDetail: q("learn:getDepartmentDetail"),
-    listDepartmentResources: q("learn:listDepartmentResources"),
-    createLearningResource: m("learn:createLearningResource"),
-    updateLearningResource: m("learn:updateLearningResource"),
+    listDepartments: anyApi.learn.listDepartments,
+    getDepartmentDetail: anyApi.learn.getDepartmentDetail,
+    listDepartmentResources: anyApi.learn.listDepartmentResources,
+    createLearningResource: anyApi.learn.createLearningResource,
+    updateLearningResource: anyApi.learn.updateLearningResource,
   },
   trends: {
-    getActiveTrendCard: q("trends:getActiveTrendCard"),
-    updateTrendCard: m("trends:updateTrendCard"),
+    getActiveTrendCard: anyApi.trends.getActiveTrendCard,
+    updateTrendCard: anyApi.trends.updateTrendCard,
   },
   ai: {
-    runHelperPrompt: a("ai:runHelperPrompt"),
+    runHelperPrompt: anyApi.ai.runHelperPrompt,
   },
 };

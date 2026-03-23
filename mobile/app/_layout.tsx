@@ -6,7 +6,7 @@ import { useFonts } from "expo-font";
 import { DMSerifDisplay_400Regular } from "@expo-google-fonts/dm-serif-display";
 import { Manrope_400Regular, Manrope_600SemiBold } from "@expo-google-fonts/manrope";
 import { JetBrainsMono_400Regular } from "@expo-google-fonts/jetbrains-mono";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 import { convexClient } from "@/lib/convexClient";
 import { tokenCache } from "@/lib/tokenCache";
@@ -35,17 +35,18 @@ function AppShell() {
 
   if (!loaded) {
     return (
-      <View className="flex-1 items-center justify-center bg-cinescope-bg">
+      <View style={styles.centered}>
         <ActivityIndicator color="#F59E0B" />
+        <Text style={styles.caption}>Loading fonts...</Text>
       </View>
     );
   }
 
   if (!clerkPublishableKey) {
     return (
-      <View className="flex-1 items-center justify-center bg-cinescope-bg px-6">
-        <Text className="text-white text-lg font-display mb-2">Missing Clerk key</Text>
-        <Text className="text-cinescope-muted text-center">Set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in mobile/.env.</Text>
+      <View style={styles.centeredWithPadding}>
+        <Text style={styles.title}>Missing Clerk key</Text>
+        <Text style={styles.caption}>Set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in mobile/.env.</Text>
       </View>
     );
   }
@@ -59,4 +60,33 @@ function AppShell() {
   );
 }
 
-export default Sentry.wrap(AppShell);
+const WrappedApp = process.env.EXPO_PUBLIC_SENTRY_DSN ? Sentry.wrap(AppShell) : AppShell;
+export default WrappedApp;
+
+const styles = StyleSheet.create({
+  centered: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#0a0a0a",
+    gap: 12,
+  },
+  centeredWithPadding: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#0a0a0a",
+    paddingHorizontal: 24,
+    gap: 8,
+  },
+  title: {
+    color: "#ffffff",
+    fontSize: 18,
+    fontWeight: "600",
+  },
+  caption: {
+    color: "#A1A1AA",
+    textAlign: "center",
+    fontSize: 14,
+  },
+});

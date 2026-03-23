@@ -1,7 +1,7 @@
 import { useAuth } from "@clerk/clerk-expo";
 import { Redirect } from "expo-router";
 import { useQuery } from "convex/react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { convexRefs } from "@/lib/convexRefs";
 
 export default function Index() {
@@ -10,8 +10,9 @@ export default function Index() {
 
   if (!isLoaded) {
     return (
-      <View className="flex-1 bg-cinescope-bg items-center justify-center">
+      <View style={styles.stateContainer}>
         <ActivityIndicator color="#F59E0B" />
+        <Text style={styles.stateText}>Loading auth...</Text>
       </View>
     );
   }
@@ -22,8 +23,9 @@ export default function Index() {
 
   if (user === undefined) {
     return (
-      <View className="flex-1 bg-cinescope-bg items-center justify-center">
+      <View style={styles.stateContainer}>
         <ActivityIndicator color="#F59E0B" />
+        <Text style={styles.stateText}>Loading profile...</Text>
       </View>
     );
   }
@@ -34,3 +36,17 @@ export default function Index() {
 
   return <Redirect href="/(tabs)/home" />;
 }
+
+const styles = StyleSheet.create({
+  stateContainer: {
+    flex: 1,
+    backgroundColor: "#0a0a0a",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+  },
+  stateText: {
+    color: "#ffffff",
+    fontSize: 14,
+  },
+});

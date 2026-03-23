@@ -1,4 +1,4 @@
-import { Pressable, Text, ViewStyle } from "react-native";
+import { Pressable, StyleSheet, Text, ViewStyle } from "react-native";
 
 type Props = {
   label: string;
@@ -9,18 +9,51 @@ type Props = {
 };
 
 export function CineButton({ label, onPress, variant = "primary", disabled, style }: Props) {
-  const base = "rounded-sm py-3 px-4 items-center justify-center";
-  const variantClass =
-    variant === "primary"
-      ? "bg-cinescope-amber"
-      : variant === "outline"
-        ? "bg-transparent border border-cinescope-amber"
-        : "bg-cinescope-card";
-  const textClass = variant === "primary" ? "text-black" : "text-cinescope-amber";
+  const containerStyles = [
+    styles.base,
+    variant === "primary" ? styles.primary : variant === "outline" ? styles.outline : styles.ghost,
+    disabled ? styles.disabled : null,
+    style,
+  ];
+  const textStyles = [styles.label, variant === "primary" ? styles.primaryText : styles.secondaryText];
 
   return (
-    <Pressable onPress={onPress} disabled={disabled} className={`${base} ${variantClass} ${disabled ? "opacity-60" : "opacity-100"}`} style={style}>
-      <Text className={`font-body text-base ${textClass}`}>{label}</Text>
+    <Pressable onPress={onPress} disabled={disabled} style={containerStyles}>
+      <Text style={textStyles}>{label}</Text>
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  base: {
+    borderRadius: 4,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  primary: {
+    backgroundColor: "#F59E0B",
+  },
+  outline: {
+    backgroundColor: "transparent",
+    borderWidth: 1,
+    borderColor: "#F59E0B",
+  },
+  ghost: {
+    backgroundColor: "#121212",
+  },
+  disabled: {
+    opacity: 0.6,
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  primaryText: {
+    color: "#000000",
+  },
+  secondaryText: {
+    color: "#F59E0B",
+  },
+});

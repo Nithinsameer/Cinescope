@@ -37,7 +37,10 @@
           "photosPermission": "Allow Cinescope to access your photos for profile avatars.",
           "cameraPermission": "Allow Cinescope to access your camera for profile avatars."
         }
-      ]
+      ],
+      "@sentry/react-native",
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

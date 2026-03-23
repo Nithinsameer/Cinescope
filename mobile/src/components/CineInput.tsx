@@ -1,11 +1,23 @@
-import { TextInput, TextInputProps } from "react-native";
+import { StyleSheet, TextInput, TextInputProps } from "react-native";
 
 export function CineInput(props: TextInputProps) {
   return (
     <TextInput
       placeholderTextColor="#A1A1AA"
-      className="bg-cinescope-card border border-cinescope-border rounded-sm px-4 py-3 text-white"
+      style={styles.input}
       {...props}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  input: {
+    backgroundColor: "#121212",
+    borderWidth: 1,
+    borderColor: "#27272A",
+    borderRadius: 4,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    color: "#ffffff",
+  },
+});
